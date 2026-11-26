@@ -1,0 +1,59 @@
+﻿@model IEnumerable<ProductModuleInventory.Models.Product>
+
+@{
+    ViewData["Title"] = "Inventory";
+}
+
+<h2 class="text-center mt-4">Inventory Management System</h2>
+
+<div class="container mt-4">
+
+    <a asp-controller="Product"
+       asp-action="Create"
+       class="btn btn-primary mb-3">
+        Add New Product
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Price (₹)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProductId</td>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price</td>
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@item.ProductId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form asp-action="Delete"
+                              asp-route-id="@item.ProductId"
+                              method="post"
+                              style="display:inline;">
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this product?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
